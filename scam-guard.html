@@ -4,34 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>문자 지킴이 — 개인정보처리방침</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1b1b1f; }
-  h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 2em; }
-  hr { margin: 3em 0; border: none; border-top: 1px solid #ddd; }
-  .muted { color: #666; font-size: .9rem; }
+:root { --page:#fbfaf6; --card:#fff; --ink:#1f2328; --soft:#59616b; --line:#d9dce0; color-scheme:light dark; }
+@media (prefers-color-scheme:dark) { :root { --page:#121416; --card:#1e2124; --ink:#eceef0; --soft:#a3abb4; --line:#30353a; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; word-break:keep-all; overflow-wrap:break-word; }
+.js[lang=ko] .en, .js[lang=en] .ko, html:not(.js) .lang { display:none; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+a { color:inherit; text-underline-offset:3px; }
+:focus-visible { outline:3px solid #1565c0; outline-offset:3px; border-radius:6px; }
+h1,h2,p,ul { margin:0; padding:0; } ul { list-style:none; }
+header .wrap { display:flex; align-items:center; gap:10px; padding-top:20px; padding-bottom:20px; }
+.home { display:flex; align-items:center; min-width:0; min-height:44px; margin-right:auto; }
+.mark { height:34px; width:auto; }
+.lang { font:inherit; font-size:15px; color:var(--ink); background:none; border:1px solid var(--line); border-radius:12px; min-height:44px; padding:0 16px; cursor:pointer; flex:none; }
+.lang:hover { background:var(--card); }
+main.wrap { padding-top:40px; padding-bottom:96px; }
+.top, .sec { display:grid; grid-template-columns:220px minmax(0,1fr); gap:8px 32px; }
+.top { align-items:center; }
+.top img { display:block; width:72px; height:72px; border-radius:20px; }
+h1 { font-size:clamp(1.7rem,3vw,2.3rem); line-height:1.28; letter-spacing:-.025em; font-weight:800; text-wrap:balance; }
+.date { margin-top:10px; color:var(--soft); font-size:.95rem; } .date span { display:inline-block; }
+.sec { margin-top:48px; }
+h2 { font-size:1.2rem; line-height:1.5; font-weight:700; text-wrap:balance; }
+.sec.card h2 { padding-top:16px; }
+.body { display:grid; gap:16px; font-size:1.05rem; line-height:1.7; }
+.body p { max-width:46rem; text-wrap:pretty; }
+.body ul { background:var(--card); border-radius:20px; padding:4px 20px; box-shadow:0 1px 2px rgb(0 0 0 / .08); }
+.body li { padding:14px 0; border-top:1px solid var(--line); text-wrap:pretty; }
+.body li:first-child { border-top:0; }
+.body li.term { color:var(--soft); } .body li.term b { color:var(--ink); }
+article + article { margin-top:80px; padding-top:80px; border-top:1px solid var(--line); }
+.js article + article { margin-top:0; padding-top:0; border-top:0; }
+.sec.list h2 { padding-top:25px; }
+.list .body li { padding:0; }
+.list li a { display:flex; align-items:center; gap:16px; padding:12px 0; font-weight:700; text-decoration:none; }
+.list li a:hover .nm { text-decoration:underline; }
+.list img { width:48px; height:48px; border-radius:13px; flex:none; }
+.nm { margin-right:auto; }
+.kr { font-weight:400; font-size:.85rem; color:var(--soft); margin-left:8px; }
+.go { width:20px; height:20px; flex:none; color:var(--soft); }
+footer { border-top:1px solid var(--line); color:var(--soft); font-size:.9rem; }
+footer .wrap { display:flex; flex-wrap:wrap; gap:4px 24px; justify-content:space-between; align-items:center; padding-top:20px; padding-bottom:28px; }
+footer a { display:inline-flex; align-items:center; min-height:44px; }
+@media (max-width:820px) {
+  main.wrap { padding-top:16px; padding-bottom:72px; }
+  .top, .sec { grid-template-columns:minmax(0,1fr); }
+  .top { gap:20px; } .sec { gap:10px; margin-top:40px; } .sec.card h2, .sec.list h2 { padding-top:0; }
+}
+@media (max-width:520px) {
+  .wrap { padding-left:20px; padding-right:20px; }
+  .body { font-size:1rem; } .body ul { padding:4px 16px; }
+}
 </style>
 </head>
 <body>
-<h1>문자 지킴이 개인정보처리방침</h1>
-<p class="muted">시행일: 2026년 12월 9일</p>
-<h2>수집하는 정보</h2>
-<p>문자 지킴이는 개인정보를 수집하지 않으며, 어떤 정보도 외부 서버로 전송하지 않습니다. 앱에는 인터넷 권한이 없고, 모든 검사는 휴대폰 안에서만 이루어집니다.</p>
-<h2>휴대폰 안에서만 처리하는 정보</h2>
-<ul>
-  <li><b>문자·카카오톡 알림 내용</b>: 새 알림이 올 때 사기 문자인지 검사하는 데만 사용하며, 검사가 끝나면 저장하지 않습니다.</li>
-  <li><b>경고 기록</b>: 위험·주의로 경고한 문자의 발신자, 내용 일부, 경고 이유, 시간을 최근 40건까지 휴대폰 안에 저장합니다. 설치 파일·스토어 밖 설치 경고의 경우 파일 이름 또는 앱 이름을 저장합니다.</li>
-  <li><b>설정</b>: 카카오톡 검사, 주의 단계 알림, 설치 감시 여부와 사용자가 등록한 "믿을 수 있는 발신자" 목록</li>
+<header><div class="wrap"><a class="home" href="../"><svg class="mark" role="img" aria-label="CH Tools Studio" xmlns="http://www.w3.org/2000/svg" viewBox="-16.5 -89.5 824.5649999999999 106.0"><path d="M57,-70 H35 A35,35 0 0 0 35,0 H57" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="57" cy="-35" r="19.95" fill="#FFCB2E"/><path transform="translate(100.70 0)" d="M0,-70 V0 M43,-70 V0 M0,-35 H43" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(180.70 0)" d="M0,-70 H50 M25,-70 V0" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(242.13 0)" d="M24,-48 A24,24 0 1 1 23.9,-48Z" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(309.77 0)" d="M24,-48 A24,24 0 1 1 23.9,-48Z" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(380.13 0)" d="M0,-73 V0" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(402.19 0)" d="M31,-39.6 C28.8,-45.4 23.6,-48 17,-48 C9.2,-48 3.6,-43.6 3.6,-37 C3.6,-29.4 10,-27 17.4,-25 C25.8,-22.8 32.4,-20 32.4,-11.8 C32.4,-4.6 26,0 17.4,0 C9.8,0 4.2,-3 1.6,-8.8" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(473.19 0)" d="M43.4,-57.4 C40.6,-65.4 33.2,-70 23.8,-70 C12.6,-70 4.2,-63.4 4.2,-53.4 C4.2,-42.4 13.6,-39 24.4,-36 C36.6,-32.8 46,-28.4 46,-16.8 C46,-6.4 37,0 24.4,0 C13.4,0 4.6,-4.8 1.4,-13.6" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(538.32 0)" d="M10,-64 V-13 A13,13 0 0 0 23,0 H25 M-2,-48 H24" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(584.77 0)" d="M0,-48 V-20.5 A20.5,20.5 0 0 0 41,-20.5 V-48 M41,-20.5 V0" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(648.13 0)" d="M24,-48 A24,24 0 1 0 24.1,-48Z M48,-73 V0" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(721.21 0)" d="M0,-48 V0" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="721.21" cy="-67.6" r="8.06" fill="currentColor"/><path transform="translate(743.56 0)" d="M24,-48 A24,24 0 1 1 23.9,-48Z" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></header>
+<main class="wrap">
+<article class="ko" lang="ko">
+<div class="top"><img src="../icons/ScamGuard.svg" alt="" width="72" height="72"><div><h1>문자 지킴이 개인정보처리방침</h1>
+<p class="date"><span>시행일: 2026년 12월 9일</span></p></div></div>
+<section class="sec"><h2>수집하는 정보</h2>
+<div class="body"><p>문자 지킴이는 개인정보를 수집하지 않으며, 어떤 정보도 외부 서버로 전송하지 않습니다. 앱에는 인터넷 권한이 없고, 모든 검사는 휴대폰 안에서만 이루어집니다.</p></div></section>
+<section class="sec card"><h2>휴대폰 안에서만 처리하는 정보</h2>
+<div class="body"><ul>
+<li class=term><b>문자·카카오톡 알림 내용</b>: 새 알림이 올 때 사기 문자인지 검사하는 데만 사용하며, 검사가 끝나면 저장하지 않습니다.</li>
+<li class=term><b>경고 기록</b>: 위험·주의로 경고한 문자의 발신자, 내용 일부, 경고 이유, 시간을 최근 40건까지 휴대폰 안에 저장합니다. 설치 파일·스토어 밖 설치 경고의 경우 파일 이름 또는 앱 이름을 저장합니다.</li>
+<li class=term><b>설정</b>: 카카오톡 검사, 주의 단계 알림, 설치 감시 여부와 사용자가 등록한 "믿을 수 있는 발신자" 목록</li>
 </ul>
-<p>저장된 정보는 휴대폰 백업에 포함되지 않습니다. 앱의 "기록 지우기"나 앱 삭제로 모두 지울 수 있습니다.</p>
-<h2>권한 사용 목적</h2>
-<ul>
-  <li><b>알림 접근</b>: 문자 앱과 카카오톡의 새 알림 내용을 읽어 사기 문자인지 검사하고, 설치 파일(.apk)을 받았다는 알림을 확인하는 데 사용합니다. 사용자가 시스템 설정에서 직접 허용해야 하며, 문자를 지우거나 답장하지 않습니다.</li>
-  <li><b>알림</b>: 위험하거나 의심스러운 문자, 스토어 밖 앱 설치를 경고하는 데 사용합니다.</li>
-  <li><b>앱 정보 확인(일부 앱과 실행 가능한 앱)</b>: 새로 설치된 앱의 이름과 설치한 곳을 확인하고, 문자·브라우저·파일 앱의 "출처를 알 수 없는 앱 설치" 허용 상태를 보여 주는 데 사용합니다.</li>
-</ul>
-<h2>제3자 제공</h2>
-<p>어떤 정보도 제3자에게 제공하거나 공유하지 않습니다. 광고와 분석 도구를 사용하지 않습니다.</p>
-<h2>문의</h2>
-<p>이메일: ch.tools.studio@gmail.com</p>
+<p>저장된 정보는 휴대폰 백업에 포함되지 않습니다. 앱의 "기록 지우기"나 앱 삭제로 모두 지울 수 있습니다.</p></div></section>
+<section class="sec card"><h2>권한 사용 목적</h2>
+<div class="body"><ul>
+<li class=term><b>알림 접근</b>: 문자 앱과 카카오톡의 새 알림 내용을 읽어 사기 문자인지 검사하고, 설치 파일(.apk)을 받았다는 알림을 확인하는 데 사용합니다. 사용자가 시스템 설정에서 직접 허용해야 하며, 문자를 지우거나 답장하지 않습니다.</li>
+<li class=term><b>알림</b>: 위험하거나 의심스러운 문자, 스토어 밖 앱 설치를 경고하는 데 사용합니다.</li>
+<li class=term><b>앱 정보 확인(일부 앱과 실행 가능한 앱)</b>: 새로 설치된 앱의 이름과 설치한 곳을 확인하고, 문자·브라우저·파일 앱의 "출처를 알 수 없는 앱 설치" 허용 상태를 보여 주는 데 사용합니다.</li>
+</ul></div></section>
+<section class="sec"><h2>제3자 제공</h2>
+<div class="body"><p>어떤 정보도 제3자에게 제공하거나 공유하지 않습니다. 광고와 분석 도구를 사용하지 않습니다.</p></div></section>
+<section class="sec"><h2>문의</h2>
+<div class="body"><p>이메일: <a href="mailto:ch.tools.studio@gmail.com">ch.tools.studio@gmail.com</a></p></div></section>
+</article>
+</main>
+<footer><div class="wrap"><span>© 2026 CH Tools Studio (씨에이치툴즈 스튜디오)</span><a href="index.html">개인정보처리방침 전체 보기</a></div></footer>
 </body>
 </html>
